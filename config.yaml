@@ -4,9 +4,13 @@
 # Matching ignores formatting — "+1 (650) 555-1234", "6505551234", etc. all
 # compare by their last 10 digits. Emails are matched exactly (lowercased).
 authorized_senders:
-  - "+15555550100"
-  - "+15555550100"
-  - "+15555550100"
+  - "+15555550100" # michael
+  - "+15555550100" # welton
+  - "+15555550100" # thijs
+  - "+15555550100" # alan
+  - "+15555550100" # james
+  - "+15555550100" # hannah
+  - "+15555550100" # jag
 
 # The word that triggers the door. Matched case-insensitively anywhere in the
 # message, so "open", "OPEN", "Open the door", and even "reopen" all trigger.
@@ -16,8 +20,9 @@ trigger_word: "open"
 relay:
   host: "192.168.0.67"
   port: 81
-  # Shared secret sent to the relay. MUST match DOOR_CODE in relay.ino exactly.
-  code: "REDACTED"
+  # Shared HMAC secret. This is NEVER sent over the wire — it signs a fresh
+  # nonce the relay issues each time. MUST match SHARED_SECRET in relay.ino.
+  secret: "REDACTED"
 
 # How often to check chat.db for new messages, in seconds.
 poll_interval: 1
