@@ -1,16 +1,17 @@
 # doorRelay monitor configuration
 
-# Phone numbers (or iMessage emails) allowed to open the door.
+# Phone numbers (or iMessage emails) allowed to open the door, mapped to a name
+# (the name is used when importing contacts in prod).
 # Matching ignores formatting — "+1 (650) 555-1234", "6505551234", etc. all
 # compare by their last 10 digits. Emails are matched exactly (lowercased).
 authorized_senders:
-  - "+15555550100" # michael
-  - "+15555550100" # welton
-  - "+15555550100" # thijs
-  - "+15555550100" # alan
-  - "+15555550100" # james
-  - "+15555550100" # hannah
-  - "+15555550100" # jag
+  "+15555550100": friend
+  "+15555550100": friend
+  "+15555550100": friend
+  "+15555550100": friend
+  "+15555550100": friend
+  "+15555550100": friend
+  "+15555550100": friend
 
 # The word that triggers the door. Matched case-insensitively anywhere in the
 # message, so "open", "OPEN", "Open the door", and even "reopen" all trigger.
