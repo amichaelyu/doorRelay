@@ -21,6 +21,7 @@ DOOR_API_TOKEN='...'       # docker api + iOS app: bearer token for /open (baked
 RELAY_SECRET='...'         # docker api + mac monitor + esp32: shared HMAC key for the relay handshake
 RELAY_WIFI_SSID='...'      # esp32 only: baked in by relay/flash.sh
 RELAY_WIFI_PASSWORD='...'  # esp32 only: baked in by relay/flash.sh
+AUTHORIZED_SENDERS='+15555550100=alice,...'  # mac monitor only: who may text the door open
 prod=false                 # mac monitor only: true imports authorized senders into Contacts
 ```
 

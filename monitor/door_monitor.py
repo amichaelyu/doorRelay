@@ -2,7 +2,7 @@
 Monitor the macOS Messages database (chat.db) and open the door when an
 authorized sender texts the trigger word.
 
-When a new incoming iMessage/SMS arrives from a number listed in config.yaml
+When a new incoming iMessage/SMS arrives from a number in AUTHORIZED_SENDERS
 and its text contains the trigger word (default "open", any case), this sends
 a message to the ESP32 relay's WebSocket server, which pulses the relay for 5s
 (see relay.ino).
@@ -47,10 +47,15 @@ log = logging.getLogger("door")
 
 
 def iter_senders(cfg):
-    """Yield (raw, name) for each authorized sender. `authorized_senders` is a
+    """Yield (raw, name) for each authorized sender. $AUTHORIZED_SENDERS (from
+    .env, "number=name,number=name") wins; config `authorized_senders` is a
     `{number: name}` mapping; a bare list of numbers is also accepted (the name
     then defaults to the number)."""
-    senders = cfg.get("authorized_senders") or {}
+    env = os.environ.get("AUTHORIZED_SENDERS")
+    if env:
+        senders = dict(e.partition("=")[::2] for e in env.split(","))
+    else:
+        senders = cfg.get("authorized_senders") or {}
     items = senders.items() if isinstance(senders, dict) else ((s, None) for s in senders)
     for raw, name in items:
         raw = str(raw).strip()
